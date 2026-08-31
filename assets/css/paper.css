@@ -1,0 +1,209 @@
+/* Reusable "paper craft" component kit shared by every page */
+
+.rip {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+.rip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper);
+  background-image: url("/assets/img/paper-grain.jpg");
+  background-size: 160px 160px;
+  background-blend-mode: multiply;
+  filter: url(#rough-edge);
+  box-shadow: var(--shadow-soft);
+  z-index: -1;
+  border-radius: 2px;
+}
+
+.rip--accent::before {
+  background-color: var(--paper-accent);
+}
+
+.rip--pink::before {
+  background-color: var(--paper-pink);
+}
+
+.rip--photo::before {
+  background-color: var(--photo-mat);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 32px;
+  background: var(--tape);
+  top: -15px;
+  left: 20px;
+  transform: rotate(-12deg);
+  z-index: 5;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+.paper-sheet {
+  padding: 40px;
+  margin: 20px auto;
+  max-width: 900px;
+  width: 95%;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  animation: float1 6s ease-in-out infinite;
+  box-sizing: border-box;
+}
+
+.paper-sheet h1,
+.paper-sheet h2,
+.paper-sheet p,
+.paper-sheet b,
+.paper-sheet a {
+  color: var(--text-dark) !important;
+  text-align: left;
+}
+
+.p-btn {
+  padding: 12px 25px;
+  text-decoration: none;
+  color: var(--text-dark) !important;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.05rem;
+  border: none;
+  background: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.p-btn:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  color: var(--blue-mat) !important;
+  box-shadow: 6px 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.p-btn:active {
+  transform: scale(0.98) !important;
+}
+
+.p-btn img,
+.p-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-accent::before {
+  background: var(--paper-accent) !important;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-accent:hover {
+  transform: scale(1.05) rotate(0deg) translateY(-3px) !important;
+}
+
+.btn-accent:hover::before {
+  box-shadow: 6px 12px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.btn-accent:disabled,
+.btn-accent[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.scissor-line {
+  width: 100%;
+  max-width: 1100px;
+  margin: 70px auto;
+  border-top: 3px dashed rgba(255, 255, 255, 0.5);
+  position: relative;
+}
+
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.c-card {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--text-dark) !important;
+}
+
+.c-card h3 {
+  color: var(--text-dark) !important;
+  margin: 15px 0 5px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.c-card p {
+  color: var(--text-dark) !important;
+  margin: 5px 0 15px 0;
+  line-height: 1.4;
+}
+
+.c-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  margin: 0 auto;
+}
+
+/* Slight randomized tilt utility classes, cycled by index in JS */
+.tilt-a {
+  transform: rotate(-1.4deg);
+}
+.tilt-b {
+  transform: rotate(1.1deg);
+}
+.tilt-c {
+  transform: rotate(-0.6deg);
+}
+.tilt-d {
+  transform: rotate(1.8deg);
+}
+
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@media (max-width: 768px) {
+  .paper-sheet {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  .paper-sheet h1,
+  .paper-sheet h2,
+  .paper-sheet p {
+    text-align: center;
+  }
+  .tape {
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+  }
+  .p-btn {
+    width: 85%;
+    justify-content: center;
+  }
+}

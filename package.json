@@ -1,0 +1,13 @@
+{
+  "name": "zevkev-shop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Statischer ZevKev Merch-Katalog auf Basis der Fourthwall Storefront API",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

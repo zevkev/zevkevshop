@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZevKev Merch | Offizieller Shop</title>
+<meta name="description" content="Der offizielle ZevKev Merch Shop - Hoodies, T-Shirts, Caps &amp; mehr für die Community. Sicher bestellen über Fourthwall.">
+
+<link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZevKev Merch | Offizieller Shop">
+<meta property="og:description" content="Hoodies, T-Shirts, Caps &amp; mehr - der offizielle ZevKev Merch Shop.">
+<meta property="og:image" content="https://shop.zevkev.me/assets/img/og-default.png">
+<meta property="og:url" content="https://shop.zevkev.me/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/paper.css">
+<link rel="stylesheet" href="/assets/css/shop.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <filter id="rough-edge">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="5" result="noise" />
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" />
+  </filter>
+</svg>
+
+<div id="site-header"></div>
+
+<div class="page-body">
+  <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+
+    <div class="landing-hero rip">
+      <h1>ZevKev Merch</h1>
+      <p>Bestickte Hoodies, Shirts &amp; Accessoires - designed für die Community.</p>
+      <a href="/shop/index.html" class="p-btn rip btn-accent" style="transform:rotate(-1deg); margin:0 auto; width:fit-content;">Jetzt shoppen &rarr;</a>
+    </div>
+
+    <div class="scissor-line" style="margin:60px auto 40px;"></div>
+
+    <div class="section-title">
+      <h2>Aktuell im Shop</h2>
+      <p>Ein Auszug aus dem aktuellen Sortiment</p>
+    </div>
+
+    <div class="moodboard" id="moodboard"></div>
+
+    <a href="/shop/index.html" class="p-btn rip btn-accent" style="margin:40px auto 10px;">Zum vollständigen Sortiment &rarr;</a>
+
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script type="module">
+  import { mountLayout } from "/assets/js/layout.js";
+  mountLayout();
+</script>
+<script type="module" src="/assets/js/moodboard.js"></script>
+<script type="module" src="/assets/js/animations.js"></script>
+</body>
+</html>

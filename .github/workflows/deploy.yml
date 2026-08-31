@@ -1,0 +1,58 @@
+name: Build & Deploy Shop
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Refresh the catalog from Fourthwall every 6 hours so new/changed
+    # products, prices and stock show up without a manual push.
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build (fetch Fourthwall catalog & generate pages)
+        env:
+          FOURTHWALL_STOREFRONT_TOKEN: ${{ secrets.FOURTHWALL_STOREFRONT_TOKEN }}
+          FOURTHWALL_CURRENCY: "EUR"
+          SHOP_DOMAIN: "zevkev.me"
+          SITE_URL: "https://shop.zevkev.me"
+        run: node scripts/build.mjs
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

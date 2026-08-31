@@ -1,0 +1,9 @@
+# Generated at build time by scripts/build.mjs - never commit these
+/assets/js/config.js
+/shop/data/
+/shop/p/
+/sitemap.xml
+
+node_modules/
+.env
+.DS_Store
